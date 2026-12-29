@@ -1,0 +1,96 @@
+body {
+  font-family: 'RDMapraonomsod', 'Segoe UI', Arial, sans-serif;
+}
+
+.bg-playground {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.squish-emoji {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 20px rgba(235, 165, 195, 0.22);
+  transform-origin: center;
+  animation: gentleFloat 5.5s ease-in-out infinite;
+  animation-delay: var(--drift-delay, 0s);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+}
+
+.squish-emoji:hover {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 12px 24px rgba(235, 165, 195, 0.35);
+}
+
+.squish-emoji.is-squishing {
+  animation: squishCycle 420ms ease-in-out infinite;
+}
+
+.squish-emoji.is-popping {
+  transform: scale(1.24, 0.82) rotate(6deg);
+}
+
+@keyframes gentleFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+@keyframes squishCycle {
+  0%, 100% { transform: scale(1.28, 0.74) rotate(-5deg); }
+  50% { transform: scale(0.82, 1.24) rotate(5deg); }
+}
+
+#gentle-star-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.emoji-star-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.emoji-star-rain .falling-star {
+  position: absolute;
+  top: -48px;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 8px rgba(255, 218, 235, 0.42));
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.72);
+  user-select: none;
+}
+
+main,
+.page-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squish-emoji {
+    animation: none;
+  }
+
+  #gentle-star-rain {
+    display: none;
+  }
+}

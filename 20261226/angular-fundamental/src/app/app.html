@@ -1,0 +1,60 @@
+<div class="bg-playground" aria-hidden="true">
+  <button type="button" class="squish-emoji" style="top: 15%; left: 4%; --drift-delay: 0s;"
+          >🍓</button>
+  <button type="button" class="squish-emoji" style="top: 18%; right: 4%; --drift-delay: -2.2s;"
+          >🍰</button>
+  <button type="button" class="squish-emoji" style="bottom: 12%; left: 4%; --drift-delay: -4.1s;"
+          >🎀</button>
+  <button type="button" class="squish-emoji" style="bottom: 12%; right: 4%; --drift-delay: -1.4s;"
+          >🧸</button>
+</div>
+
+<canvas id="gentle-star-rain" aria-hidden="true"></canvas>
+<div class="emoji-star-rain" aria-hidden="true"></div>
+
+<main class="calculator">
+  <div class="calculator-heading">
+    <span class="heading-icon" aria-hidden="true">🧮</span>
+    <div>
+      <p>Little Calculator</p>
+      <h1>เครื่องคิดเลข</h1>
+    </div>
+  </div>
+
+  <section class="calculator-form">
+    <h2>กรอกข้อมูล</h2>
+    <div class="form-row">
+      <label>
+        ตัวแปรที่ 1
+        <input type="number" [(ngModel)]="firstNumber" placeholder="ตัวเลขที่ 1" />
+      </label>
+
+      <label>
+        Operator
+        <select [(ngModel)]="operator" aria-label="เลือก Operator">
+          <option value="" disabled>เลือก</option>
+          <option value="+">+</option>
+          <option value="-">-</option>
+          <option value="*">*</option>
+          <option value="/">/</option>
+        </select>
+      </label>
+
+      <label>
+        ตัวแปรที่ 2
+        <input type="number" [(ngModel)]="secondNumber" placeholder="ตัวเลขที่ 2" />
+      </label>
+    </div>
+
+    <button class="calculate-button" type="button" (click)="calculate()">
+      <span aria-hidden="true">✨</span>
+      คำนวณ
+    </button>
+  </section>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <app-calculation-history [results]="results"></app-calculation-history>
+</main>

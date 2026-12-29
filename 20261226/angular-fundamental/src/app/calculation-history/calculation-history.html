@@ -1,0 +1,26 @@
+<section class="history">
+  <div class="history-heading">
+    <span aria-hidden="true">📋</span>
+    <h2>ประวัติผลลัพธ์</h2>
+  </div>
+
+  @if (results.length > 0) {
+    <ul class="history-list">
+      @for (item of results; track item.id) {
+        <li class="history-item">
+          <span class="history-number">{{ item.id }}</span>
+          <span class="history-expression">
+            {{ item.firstNumber }} {{ item.operator }} {{ item.secondNumber }}
+          </span>
+          <span class="history-equals">=</span>
+          <strong class="history-result">{{ item.result }}</strong>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="history-empty">
+      <span aria-hidden="true">🌸</span>
+      <p>ยังไม่มีประวัติการคำนวณ</p>
+    </div>
+  }
+</section>

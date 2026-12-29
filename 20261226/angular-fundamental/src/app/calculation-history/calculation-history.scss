@@ -1,0 +1,93 @@
+.history {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: rgba(244, 239, 250, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  color: #806f82;
+}
+
+.history-heading h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 54px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(232, 211, 229, 0.75);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #746379;
+  box-shadow: 0 7px 16px rgba(182, 145, 198, 0.08);
+}
+
+.history-number {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fdeaf2;
+  color: #af7f96;
+  font-size: 0.78rem;
+}
+
+.history-expression {
+  text-align: right;
+}
+
+.history-equals {
+  color: #c09aaf;
+}
+
+.history-result {
+  color: #aa718d;
+  font-size: 1.08rem;
+}
+
+.history-empty {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border: 1px dashed #e5d7e7;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.48);
+  color: #9a8799;
+}
+
+.history-empty p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .history {
+    padding: 0.9rem;
+  }
+
+  .history-item {
+    gap: 0.35rem;
+    padding-inline: 0.55rem;
+  }
+}
